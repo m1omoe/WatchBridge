@@ -1,0 +1,24 @@
+[package]
+name = "watchbridge-cli"
+version = "0.1.9"
+edition = "2024"
+license = "MIT"
+description = "WatchBridge command-line installer: sign and install an IPA with Apple Watch companion over USB"
+
+[[bin]]
+name = "watchbridge-cli"
+path = "src/main.rs"
+
+[dependencies]
+isideload = { version = "0.3.17", path = "../vendor/isideload/isideload", default-features = false, features = ["install", "fs-storage", "tokio-mt"] }
+idevice = { version = "0.1.57", features = ["usbmuxd", "house_arrest", "afc", "core_device_proxy", "remote_pairing", "tcp", "tunnel_tcp_stack", "xpc", "rsd", "pair"] }
+tokio = { version = "1.49", features = ["macros", "rt-multi-thread", "time"] }
+futures = "0.3"
+plist = "1.8"
+rootcause = "0.12"
+rpassword = "7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+strip = true
