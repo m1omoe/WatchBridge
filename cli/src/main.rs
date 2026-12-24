@@ -306,6 +306,7 @@ async fn cmd_devices() -> Result<(), BoxError> {
         let kind = match d.connection_type {
             Connection::Usb => "USB",
             Connection::Network(_) => "Network",
+            Connection::Unknown(_) => "Unknown",
         };
         println!("{kind}  UDID {}", d.udid);
     }
