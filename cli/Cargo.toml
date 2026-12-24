@@ -17,6 +17,7 @@ futures = "0.3"
 plist = "1.8"
 rootcause = "0.12"
 rpassword = "7"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "tls12", "std"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 

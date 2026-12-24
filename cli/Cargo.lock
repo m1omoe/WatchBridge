@@ -3592,6 +3592,7 @@ dependencies = [
  "plist",
  "rootcause",
  "rpassword",
+ "rustls",
  "tokio",
  "tracing",
  "tracing-subscriber",
