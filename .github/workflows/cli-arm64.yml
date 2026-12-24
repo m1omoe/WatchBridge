@@ -1,0 +1,44 @@
+name: Build CLI arm64
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/cli-arm64.yml"
+      - "cli/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-arm64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli-arm64:
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install musl toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cli
+      - name: Build static aarch64 musl binary
+        run: cargo build --release --locked --manifest-path cli/Cargo.toml --target aarch64-unknown-linux-musl || cargo build --release --manifest-path cli/Cargo.toml --target aarch64-unknown-linux-musl
+      - name: Package artifact
+        run: |
+          mkdir -p artifacts
+          cp cli/target/aarch64-unknown-linux-musl/release/watchbridge-cli artifacts/
+          cp cli/README.md artifacts/
+          cd artifacts && sha256sum watchbridge-cli > SHA256SUMS.txt && file watchbridge-cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchbridge-cli-linux-arm64
+          if-no-files-found: error
+          path: artifacts/*
